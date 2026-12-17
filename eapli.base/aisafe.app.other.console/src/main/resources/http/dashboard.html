@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AiSafe — Remote Access Dashboard</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0d1117;
+            color: #c9d1d9;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            color: #58a6ff;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: #8b949e;
+            margin-bottom: 28px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        .card h2 {
+            font-size: 1rem;
+            color: #58a6ff;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 0.72rem;
+            background: #1f6feb;
+            color: #fff;
+            border-radius: 999px;
+            padding: 2px 8px;
+        }
+
+        .badge.green { background: #238636; }
+
+        .status-bar {
+            font-size: 0.78rem;
+            color: #8b949e;
+            margin-bottom: 10px;
+        }
+
+        .status-bar .dot {
+            display: inline-block;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #3fb950;
+            margin-right: 5px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0.3; }
+        }
+
+        .log-box {
+            height: 420px;
+            overflow-y: auto;
+            background: #010409;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.78rem;
+            line-height: 1.6;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .log-box .log-line {
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            padding: 2px 0;
+            word-break: break-all;
+        }
+
+        .log-box .log-line.login    { color: #3fb950; }
+        .log-box .log-line.logout   { color: #d29922; }
+        .log-box .log-line.disconnect { color: #f85149; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 6px 8px;
+            color: #8b949e;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-weight: 500;
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .empty-state {
+            color: #8b949e;
+            font-style: italic;
+            font-size: 0.82rem;
+            padding: 16px 0;
+            text-align: center;
+        }
+
+        #activeCount {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body>
+<h1>⚡ AiSafe Remote Access Dashboard</h1>
+<p class="subtitle">Real-time monitoring of remote access events · Updates every 5 seconds via AJAX</p>
+
+<div class="grid">
+
+    <!-- ── Log History ───────────────────────────────────────── -->
+    <div class="card">
+        <h2>
+            📋 Access Log History
+            <span class="badge" id="logCount">0 lines</span>
+        </h2>
+        <div class="status-bar">
+            <span class="dot"></span>
+            Live · <span id="logStatus">Connecting…</span>
+        </div>
+        <div class="log-box" id="logBox">
+            <div class="empty-state">Waiting for first update…</div>
+        </div>
+    </div>
+
+    <!-- ── Active Users ──────────────────────────────────────── -->
+    <div class="card">
+        <h2>
+            🟢 Active Sessions
+            <span class="badge green" id="activeCount">0</span>
+        </h2>
+        <div class="status-bar">
+            <span class="dot"></span>
+            Live · <span id="activeStatus">Connecting…</span>
+        </div>
+        <table>
+            <thead>
+            <tr>
+                <th>Username</th>
+                <th>IP : Port</th>
+            </tr>
+            </thead>
+            <tbody id="activeTable">
+            <tr><td colspan="2" class="empty-state">No active sessions.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
